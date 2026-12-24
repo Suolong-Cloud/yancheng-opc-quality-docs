@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="变更一眼对齐：中韩汽配质量文档双语审计助手初赛可交互原型，内置模拟数据，无需登录与后端。">
+<meta name="theme-color" content="#0A2463">
+<meta name="robots" content="noindex,nofollow">
+<title>变更一眼对齐 · 中韩质量文档双语审计助手（模拟原型）</title>
+<style>
+:root{
+  --navy:#0A2463; --navy2:#16347c; --ochre:#C16622; --ochre-soft:#f6e7da;
+  --bg:#f4f6fb; --card:#ffffff; --line:#dde4f0; --text:#1c2536; --muted:#66718a;
+  --red:#c0392b; --red-bg:#fdecea; --amber:#9a6b00; --amber-bg:#fff6dd;
+  --green:#1e7d46; --green-bg:#e6f4ec; --blue-bg:#eaf0ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:hidden}
+body{font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word;max-width:100%;overflow-x:hidden}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header>div:first-child{min-width:0;flex:1 1 280px}
+header h1{font-size:20px;font-weight:700;letter-spacing:.5px;line-height:1.35}
+header .sub{font-size:12.5px;opacity:.82;margin-top:3px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1)}
+.badge.ochre{background:var(--ochre);border-color:var(--ochre)}
+.ribbon{background:var(--amber-bg);border-bottom:1px solid #ecd49a;color:#6b4e00;padding:9px 28px;font-size:12.5px}
+.ribbon b{color:var(--ochre)}
+.wrap{padding:20px 28px 40px;max-width:1440px;margin:0 auto}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-width:200px;transition:.15s}
+.tab:hover{border-color:var(--navy)}
+.tab.active{border-color:var(--navy);box-shadow:0 0 0 2px rgba(10,36,99,.12)}
+.tab .t1{font-weight:700;color:var(--navy);font-size:13.5px}
+.tab .t2{font-size:12px;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.grid2>*,.cols3>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.panel .ph{padding:10px 16px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center;background:#fafbfe}
+.panel .pb{padding:14px 16px;white-space:pre-wrap;font-size:13.5px;min-height:118px}
+.lang{font-size:11.5px;color:var(--muted);font-weight:400}
+.actions{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+button.primary{background:var(--ochre);color:#fff;border:none;border-radius:9px;padding:11px 22px;font-size:14.5px;font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.6;cursor:wait}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 16px;cursor:pointer;color:var(--navy);font-weight:600}
+.progress{color:var(--muted);font-size:12.5px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:240px;min-width:0}
+.col h3{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.col h3 .cnt{background:var(--blue-bg);color:var(--navy);border-radius:14px;padding:1px 10px;font-size:12px}
+.col.c2 h3 .cnt{background:var(--ochre-soft);color:var(--ochre)}
+.col.c3 h3 .cnt{background:var(--red-bg);color:var(--red)}
+.list{padding:12px;display:flex;flex-direction:column;gap:10px}
+.empty{color:#9aa4ba;font-size:12.5px;text-align:center;padding:34px 10px;border:1px dashed var(--line);border-radius:10px}
+.issue{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+.issue.critical{border-left:4px solid var(--red)}
+.issue.high{border-left:4px solid var(--ochre)}
+.issue.medium,.issue.low{border-left:4px solid #c7d0e2}
+.issue .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:700}
+.tag.rule{background:var(--blue-bg);color:var(--navy)}
+.tag.model{background:var(--ochre-soft);color:var(--ochre)}
+.tag.sev-critical{background:var(--red-bg);color:var(--red)}
+.tag.sev-high{background:var(--ochre-soft);color:var(--ochre)}
+.tag.sev-medium{background:#eef1f6;color:var(--muted)}
+.tag.sev-low{background:#eef1f6;color:var(--muted)}
+.issue .title{font-weight:700;font-size:13.5px;margin-bottom:4px}
+.issue .detail{font-size:12.5px;color:#3a445c}
+.issue .evidence{margin-top:6px;font-size:12px;background:#f7f9fd;border-radius:7px;padding:7px 9px;color:#44506b;overflow-wrap:anywhere;word-break:break-all}
+.issue .evidence del{color:var(--red)}
+.issue .evidence ins{color:var(--green);text-decoration:none;font-weight:700}
+.issue .ops{margin-top:9px;display:flex;gap:8px}
+.mini{font-size:12px;border-radius:7px;padding:5px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.mini.ok{background:var(--green-bg);color:var(--green);border-color:#bfe3cd}
+.mini.no{background:#f3f4f7;color:var(--muted)}
+.issue.resolved{opacity:.62;background:#fafbfa}
+.issue .state{font-size:11.5px;color:var(--green);font-weight:700;margin-top:7px}
+footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.7}
+code{word-break:break-all}
+@media(max-width:980px){.grid2,.cols3{grid-template-columns:1fr}}
+@media(max-width:640px){
+  header{padding:16px 16px 14px;gap:8px}
+  header h1{font-size:17px;line-height:1.45}
+  header .sub{font-size:11.5px;line-height:1.5}
+  .badges{width:100%}
+  .badge{font-size:11px;padding:4px 9px}
+  .ribbon{padding:10px 16px;font-size:11.5px;line-height:1.65}
+  .wrap{padding:14px 12px 30px}
+  .tabs{gap:8px;margin-bottom:12px}
+  .tab{min-width:0;flex:1 1 100%;padding:10px 12px}
+  .grid2{gap:10px;margin-bottom:12px}
+  .panel .ph{padding:9px 12px;font-size:13px}
+  .panel .pb{padding:12px;font-size:12.5px;min-height:0}
+  .actions{gap:9px;margin:4px 0 14px}
+  button.primary,button.ghost{width:100%;padding:12px 14px;font-size:14px}
+  .progress{width:100%;font-size:12px}
+  .cols3{gap:10px}
+  .col{min-height:0}
+  .col h3{padding:11px 12px;font-size:13.5px}
+  .list{padding:10px;gap:9px}
+  .issue{padding:10px}
+  .issue .detail{font-size:12px}
+  .issue .ops{flex-wrap:wrap}
+  .mini{flex:1 1 auto;padding:7px 10px}
+  footer{margin-top:16px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>变更一眼对齐 · 中韩质量文档双语审计助手</h1>
+    <div class="sub">ECN / 检查基准书 / 8D 报告：差异 · 术语数字风险 · 人工确认闭环（参赛原型）</div>
+  </div>
+  <div class="badges">
+    <span class="badge">开放引力 OPC · 盐城站</span>
+    <span class="badge">手机 / 电脑自适应</span>
+    <span class="badge ochre">免登录可演示原型</span>
+  </div>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="ph"><span id="labelA">版本 A（旧 / 中文）</span><span class="lang" id="langA">zh-CN</span></div>
+      <div class="pb" id="textA"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span id="labelB">版本 B（新 / 韩文对照）</span><span class="lang" id="langB">ko-KR</span></div>
+      <div class="pb" id="textB"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="analyzeBtn">开始对齐与风险分析</button>
+    <button class="ghost" id="exportBtn">导出人工确认记录(JSON)</button>
+    <span class="progress" id="progress">选择样例后点击分析。每条风险可「确认 / 忽略」，处置记录可导出为审计留痕。</span>
+  </div>
+
+  <div class="cols3">
+    <div class="col c1">
+      <h3>变更差异清单 <span class="cnt" id="cnt1">0</span></h3>
+      <div class="list" id="list1"><div class="empty">尚未分析</div></div>
+    </div>
+    <div class="col c2">
+      <h3>术语 / 数字风险 <span class="cnt" id="cnt2">0</span></h3>
+      <div class="list" id="list2"><div class="empty">尚未分析</div></div>
+    </div>
+    <div class="col c3">
+      <h3>待人工确认（高风险） <span class="cnt" id="cnt3">0</span></h3>
+      <div class="list" id="list3"><div class="empty">尚未分析</div></div>
+    </div>
+  </div>
+
+  <footer>
+    本原型不替代质量签核，高风险项需人工确认；复赛接入开放盐城 OPC 社区模型。
+  </footer>
+</div>
+
+<script>
+// ===== 模拟数据（自制，非真实企业文档） =====
+const CASES = [
+  {
+    id:"ECN-001", type:"ECN 工程变更", title:"支架螺栓扭矩 12→10 Nm",
+    labelA:"旧版作业指导书（中文 V3.1）", labelB:"新版对照（韩文 V3.2）",
+    a:"将支架螺栓拧紧至 12 Nm，拧紧后用记号笔做确认标记。\n适用零件号 P-2041-A。",
+    b:"브래킷 볼트를 10 Nm로 체결하고 체결 후 마킹한다.\n적용 부품번호 P-2041-B.",
+    terms:{"螺栓":"볼트","拧紧":"체결","零件号":"부품번호"},
+    modelFindings:[
+      {bucket:"diff",severity:"high",title:"扭矩参数发生变更",detail:"模型归纳：紧固扭矩由 12 Nm 下调至 10 Nm，属于影响连接可靠性的关键工艺参数变更。",evidence:"12 Nm → 10 Nm"},
+      {bucket:"diff",severity:"medium",title:"适用零件号同步切换",detail:"零件号由 P-2041-A 切换为 P-2041-B，需确认旧件库存与切换时点。",evidence:"P-2041-A → P-2041-B"},
+      {bucket:"confirm",severity:"critical",title:"需确认检具/SOP/培训是否同步",detail:"扭矩变更后，扭力扳手量程校验、作业指导书版本与班组培训记录需同步更新，否则现场可能沿用旧参数。",evidence:"建议责任人：工艺+质量；截止：量产切换前"}
+    ]
+  },
+  {
+    id:"INSP-002", type:"检查基准书", title:"间隙术语漂移与标准值",
+    labelA:"检查基准书（中文）", labelB:"检查基准书（韩文）",
+    a:"测量门盖与翼子板间隙，标准 0.5 mm；一次合格率目标 ≥98%。",
+    b:"도어와 펜더의 클리어런스를 측정하며 기준은 0.5 mm이다. 1회 합격률 목표는 98% 이상이다.",
+    terms:{"间隙":"간극","翼子板":"펜더","门盖":"도어","合格率":"합격률"},
+    modelFindings:[
+      {bucket:"risk",severity:"medium",title:"术语未使用受控译法",detail:"模型+术语库：中文「间隙」在术语表中规定为「간극」，韩文使用了同义外来词「클리어런스」，可能造成跨文件术语不一致。",evidence:"间隙 → 클리어런스（受控：간극）"},
+      {bucket:"confirm",severity:"medium",title:"合格率目标是否在本版调整",detail:"两版数值均为 98%，但需确认是否与新版质量目标 99.5% 的其他章节冲突。",evidence:"当前文本：98%；请核对质量目标章节"}
+    ]
+  },
+  {
+    id:"8D-003", type:"8D 报告", title:"不良数量与日期疑似笔误",
+    labelA:"8D 报告（中文 D4/D6）", labelB:"8D 报告（韩文）",
+    a:"问题批次生产日期 2026-11-08，本次不良 120 件，不良率 2.4%；根因为夹具定位销磨损。",
+    b:"문제 로트 생산일은 2026-11-18이며, 불량은 12건, 불량률 2.4%이다. 근본 원인은 설비 관련 가능성이 있어 추가 관찰한다.",
+    terms:{"不良":"불량","批次":"로트","不良率":"불량률","根因":"근본 원인"},
+    modelFindings:[
+      {bucket:"risk",severity:"critical",title:"不良数量与不良率不自洽",detail:"模型提示：120 件与 2.4% 对应的批量约 5000 件；韩文「12건」与同一不良率无法同时成立，疑似翻译或录入笔误。",evidence:"120件/2.4% ↔ 12건/2.4%"},
+      {bucket:"risk",severity:"high",title:"生产日期不一致",detail:"中文 11-08 与韩文 11-18 相差 10 天，可能影响批次追溯范围。",evidence:"2026-11-08 ↔ 2026-11-18"},
+      {bucket:"confirm",severity:"high",title:"根因结论被弱化、责任人与期限缺失",detail:"中文版明确根因为定位销磨损，韩文版改为「可能与设备有关」；且缺少纠正措施责任人与完成日期，需中方质量负责人确认最终口径。",evidence:"定位销磨损 → 설비 관련 가능성；无 owner/deadline"}
+    ]
+  }
+];
+
+// ===== 确定性规则层（0 模型调用） =====
+const NUM_RE = /(\d+(?:[.,]\d+)?)\s*(%|mm|cm|kg|g|Nm|℃|min|s|件|개|건)?/gi;
+function nums(t){const out=[];let m;while((m=NUM_RE.exec(t))){const v=parseFloat(m[1].replace(",","."));if(!Number.isNaN(v))out.push([v,(m[2]||"").toLowerCase()]);}return out;}
+function ruleCheck(c){
+  const issues=[];
+  const na=nums(c.a), nb=nums(c.b);
+  const onlyA=na.filter(x=>!nb.some(y=>y[0]===x[0]&&y[1]===x[1]));
+  const onlyB=nb.filter(x=>!na.some(y=>y[0]===x[0]&&y[1]===x[1]));
+  if(onlyA.length||onlyB.length){
+    issues.push({bucket:"risk",severity:"high",source:"rule",title:"数字 / 单位不一致",
+      detail:"规则层比对两版数字与单位，发现仅在单侧出现的取值，需人工确认是否为参数变更或笔误。",
+      evidence:`A侧: ${JSON.stringify(onlyA)} ｜ B侧: ${JSON.stringify(onlyB)}`});
+  }
+  Object.entries(c.terms||{}).forEach(([zh,ko])=>{
+    if(c.a.includes(zh)&&!c.b.includes(ko)){
+      issues.push({bucket:"risk",severity:"medium",source:"rule",title:"受控术语缺失",
+        detail:`源文出现「${zh}」，但目标文未出现规定译法「${ko}」（可能使用同义词或漏译）。`,
+        evidence:`${zh} → 期望 ${ko}`});
+    }
+  });
+  return issues;
+}
+
+// ===== 状态与渲染 =====
+let current=0, decisions={}, analyzed=false;
+const $=id=>document.getElementById(id);
+
+function renderTabs(){
+  $("tabs").innerHTML=CASES.map((c,i)=>
+    `<div class="tab ${i===current?'active':''}" onclick="selectCase(${i})">
+       <div class="t1">${c.type} · ${c.id}</div><div class="t2">${c.title}</div>
+     </div>`).join("");
+}
+function selectCase(i){current=i;analyzed=false;decisions={};renderAll();}
+function renderTexts(){
+  const c=CASES[current];
+  $("labelA").textContent=c.labelA; $("labelB").textContent=c.labelB;
+  $("textA").textContent=c.a; $("textB").textContent=c.b;
+  ["list1","list2","list3"].forEach(id=>$(id).innerHTML='<div class="empty">尚未分析</div>');
+  ["cnt1","cnt2","cnt3"].forEach(id=>$(id).textContent="0");
+  $("progress").textContent="选择样例后点击分析。每条风险可确认/忽略，处置记录可导出。";
+}
+function sevName(s){return {critical:"严重",high:"高",medium:"中",low:"低"}[s]||s;}
+function card(it,idx){
+  const key=CASES[current].id+"-"+idx;
+  const d=decisions[key];
+  const src = it.source==="rule"
+    ? '<span class="tag rule">规则校验</span>'
+    : '<span class="tag model">模拟模型归纳</span>';
+  return `<div class="issue ${it.severity} ${d?'resolved':''}">
+    <div class="meta">${src}<span class="tag sev-${it.severity}">${sevName(it.severity)}</span></div>
+    <div class="title">${it.title}</div>
+    <div class="detail">${it.detail}</div>
+    ${it.evidence?`<div class="evidence">${it.evidence}</div>`:""}
+    ${d?`<div class="state">已处置：${d==="ok"?"确认进入变更确认单":"标记忽略"}（${new Date().toLocaleString("zh-CN")}）</div>`
+      :`<div class="ops">
+          <button class="mini ok" onclick="decide('${key}','ok')">确认并转人工单</button>
+          <button class="mini no" onclick="decide('${key}','ignore')">忽略</button>
+        </div>`}
+  </div>`;
+}
+function decide(k,v){decisions[k]=v;renderResults();}
+function renderResults(){
+  const c=CASES[current];
+  const all=[...(c.modelFindings||[]),...ruleCheck(c)];
+  const buckets={diff:[],risk:[],confirm:[]};
+  all.forEach((it,i)=>{it._i=i;(buckets[it.bucket]||buckets.risk).push(it);});
+  $("cnt1").textContent=buckets.diff.length;
+  $("cnt2").textContent=buckets.risk.length;
+  $("cnt3").textContent=buckets.confirm.length;
+  [["list1",buckets.diff],["list2",buckets.risk],["list3",buckets.confirm]].forEach(([id,arr])=>{
+    $(id).innerHTML = arr.length?arr.map(it=>card(it,it._i)).join(""):'<div class="empty">无此类问题</div>';
+  });
+  const total=all.length, done=Object.keys(decisions).length;
+  $("progress").textContent=`共 ${total} 项，已处置 ${done}/${total}。导出文件将明确标记为本地模拟、model_called=false。`;
+}
+function analyze(){
+  if(analyzed) return;
+  const btn=$("analyzeBtn");btn.disabled=true;btn.textContent="正在分块对齐与语义分析…";
+  const stages=["分块与双语对齐…","规则层校验数字/单位/术语…","生成差异与待确认清单…"];
+  let s=0;$("progress").textContent=stages[0];
+  const timer=setInterval(()=>{s++;if(s<stages.length){$("progress").textContent=stages[s];}else{
+    clearInterval(timer);analyzed=true;btn.disabled=false;btn.textContent="重新分析";renderResults();
+  }},650);
+}
+function exportAudit(){
+  const c=CASES[current];
+  const all=[...(c.modelFindings||[]),...ruleCheck(c)];
+  const records=all.map((it,i)=>({index:i+1,bucket:it.bucket,severity:it.severity,
+    source:it.source==="rule"?"deterministic_rule":"simulated_model_finding",
+    title:it.title,decision:decisions[c.id+"-"+i]||"pending"}));
+  const payload={
+    provider:"local_mock",model_called:false,
+    disclaimer:"本记录由离线模拟原型生成，不是开放盐城OPC社区平台模型调用证据；数据为自制模拟数据。",
+    case_id:c.id,exported_at:new Date().toISOString(),records
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`${c.id}_人工确认记录_模拟.json`;a.click();URL.revokeObjectURL(a.href);
+}
+$("analyzeBtn").onclick=analyze;
+$("exportBtn").onclick=exportAudit;
+renderTabs();renderTexts();
+</script>
+</body>
+</html>
